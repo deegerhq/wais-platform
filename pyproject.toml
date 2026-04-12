@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wais-platform"
+version = "0.2.0"
+description = "WAIS Provider — reference implementation of a token issuer and user data vault"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Deeger", email = "hello@deeger.io"},
+]
+dependencies = [
+    "wais-pod>=0.2.0",
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "httpx>=0.25.0",
+    "authlib>=1.3.0",
+    "jinja2>=3.1.0",
+    "itsdangerous>=2.1.0",
+    "python-multipart>=0.0.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://deeger.io"
+Repository = "https://github.com/deeger-dev/wais-platform"
+
+[tool.setuptools.packages.find]
+include = ["wais_platform*"]

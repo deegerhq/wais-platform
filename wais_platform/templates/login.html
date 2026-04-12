@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Deeger{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Proof of Delegation</h1>
+    <p>Issue delegation tokens so AI agents can act on your behalf — safely.</p>
+</section>
+
+<div style="max-width: 520px; margin: 0 auto;">
+    <article>
+        <header><strong>How it works</strong></header>
+        <ol style="padding-left: 1.2rem; margin-bottom: 1.5rem;">
+            <li style="margin-bottom: 0.5rem;">Sign in with your Google account</li>
+            <li style="margin-bottom: 0.5rem;">Create a delegation token with specific scopes and limits</li>
+            <li style="margin-bottom: 0.5rem;">Give the token to your AI agent</li>
+            <li>Websites verify the token and know the agent is authorized</li>
+        </ol>
+        <a href="/auth/login" role="button" class="btn-primary" style="width: 100%; text-align: center;">Sign in with Google</a>
+    </article>
+</div>
+{% endblock %}

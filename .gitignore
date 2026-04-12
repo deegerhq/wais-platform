@@ -1,0 +1,7 @@
+platform/data/
+__pycache__/
+*.pyc
+.env
+.env.production
+._*
+wais_platform/data/

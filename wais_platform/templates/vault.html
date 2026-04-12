@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Data Vault — Deeger{% endblock %}
+{% block content %}
+<hgroup>
+    <h2>Data Vault</h2>
+    <p>Store your personal data once. AI agents reveal only what each site needs.</p>
+</hgroup>
+
+<div class="tab-nav">
+    <a href="/dashboard">Tokens</a>
+    <a href="/vault" class="active">Data Vault</a>
+</div>
+
+{% if message %}
+<div class="message">{{ message }}</div>
+{% endif %}
+
+{% if claims %}
+<h3>Stored Claims</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Claim</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for claim in claims %}
+        <tr>
+            <td><code>{{ claim }}</code></td>
+            <td><span class="status-active">Stored</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if credential_id %}
+<p><small class="text-muted">Credential ID: <code>{{ credential_id }}</code></small></p>
+{% endif %}
+
+<form method="post" action="/vault/delete">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <button type="submit" class="danger">Delete All Data</button>
+</form>
+<hr>
+{% endif %}
+
+<h3>{% if claims %}Update{% else %}Add{% endif %} Personal Data</h3>
+<form method="post" action="/vault/save">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <div class="grid">
+        <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" value="{{ vault_data.name or '' }}">
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" value="{{ vault_data.email or '' }}">
+        </div>
+    </div>
+
+    <div class="grid">
+        <div>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+34 600 000 000" value="{{ vault_data.phone or '' }}">
+        </div>
+        <div>
+            <label for="nationality">Nationality (ISO)</label>
+            <input type="text" id="nationality" name="nationality" placeholder="PE" maxlength="2" value="{{ vault_data.nationality or '' }}">
+        </div>
+    </div>
+
+    <div class="grid">
+        <div>
+            <label for="document_type">Document Type</label>
+            <select id="document_type" name="document_type">
+                <option value="">-- Select --</option>
+                <option value="passport" {% if vault_data.document_type == 'passport' %}selected{% endif %}>Passport</option>
+                <option value="national_id" {% if vault_data.document_type == 'national_id' %}selected{% endif %}>National ID</option>
+                <option value="drivers_license" {% if vault_data.document_type == 'drivers_license' %}selected{% endif %}>Driver's License</option>
+            </select>
+        </div>
+        <div>
+            <label for="document_number">Document Number</label>
+            <input type="text" id="document_number" name="document_number" placeholder="AB1234567" value="{{ vault_data.document_number or '' }}">
+        </div>
+    </div>
+
+    <h4>Address</h4>
+    <label for="street">Street</label>
+    <input type="text" id="street" name="street" placeholder="Calle Mayor 1" value="{{ vault_data.street or '' }}">
+    <div class="grid">
+        <div>
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" placeholder="Madrid" value="{{ vault_data.city or '' }}">
+        </div>
+        <div>
+            <label for="country">Country (ISO)</label>
+            <input type="text" id="country" name="country" placeholder="ES" maxlength="2" value="{{ vault_data.country or '' }}">
+        </div>
+    </div>
+
+    <button type="submit" class="primary">Save & Generate Credential</button>
+</form>
+{% endblock %}

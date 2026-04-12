@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}WAIS PoD Platform{% endblock %}</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/deeger.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav class="topnav">
+        <div class="container">
+            <a href="/" class="brand">
+                <img src="/static/favicon.svg" alt="">
+                Deeger
+            </a>
+            <div class="nav-links">
+                {% if user %}
+                <span>
+                    {% if user.picture %}
+                    <img src="{{ user.picture }}" alt="" class="avatar">
+                    {% endif %}
+                    {{ user.name }}
+                </span>
+                <a href="/auth/logout">Logout</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>WAIS — Web Agent Interaction Standard | <a href="https://deeger.io">Deeger</a></p>
+        </div>
+    </footer>
+</body>
+</html>

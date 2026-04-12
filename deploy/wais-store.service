@@ -1,0 +1,21 @@
+[Unit]
+Description=WAIS Demo Store (Token Verifier)
+After=network.target wais-platform.service
+
+[Service]
+Type=simple
+User=wais
+Group=wais
+WorkingDirectory=/opt/wais
+EnvironmentFile=/opt/wais/.env.production
+ExecStart=/opt/wais/.venv/bin/uvicorn demo_store.app:app --host 127.0.0.1 --port 8001 --workers 1
+Restart=on-failure
+RestartSec=5
+
+# Security hardening
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

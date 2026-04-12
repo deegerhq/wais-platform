@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Create Token — Deeger{% endblock %}
+{% block content %}
+<hgroup>
+    <h2>Create Delegation Token</h2>
+    <p>Define what your AI agent is allowed to do.</p>
+</hgroup>
+
+<form method="post" action="/tokens/create">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label for="audience">Target Website (audience)</label>
+    <input type="url" id="audience" name="audience" placeholder="https://example-store.com" required>
+
+    <h3>Authorized Scopes</h3>
+    {% for vertical, scopes in scopes_by_vertical.items() %}
+    <details {% if vertical == "E-Commerce" %}open{% endif %}>
+        <summary>{{ vertical }}</summary>
+        <fieldset>
+            {% for scope in scopes %}
+            <label>
+                <input type="checkbox" name="scopes" value="{{ scope }}">
+                <code>{{ scope }}</code>
+            </label>
+            {% endfor %}
+        </fieldset>
+    </details>
+    {% endfor %}
+
+    <h3>Constraints</h3>
+    <div class="grid">
+        <div>
+            <label for="max_amount">Max Transaction Amount</label>
+            <input type="number" id="max_amount" name="max_amount" value="500" step="0.01" min="0">
+        </div>
+        <div>
+            <label for="confirm_above">Require Confirmation Above</label>
+            <input type="number" id="confirm_above" name="confirm_above" value="100" step="0.01" min="0">
+        </div>
+        <div>
+            <label for="currency">Currency</label>
+            <select id="currency" name="currency">
+                <option value="EUR" selected>EUR</option>
+                <option value="USD">USD</option>
+                <option value="GBP">GBP</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="ttl">Token Lifetime</label>
+    <select id="ttl" name="ttl">
+        <option value="1800">30 minutes</option>
+        <option value="3600" selected>1 hour</option>
+        <option value="7200">2 hours</option>
+        <option value="86400">24 hours</option>
+    </select>
+
+    <button type="submit" class="primary">Create Token</button>
+</form>
+{% endblock %}
