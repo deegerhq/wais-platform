@@ -91,7 +91,7 @@ async def create_presentation(request: Request):
         disclosure_map=cred["disclosure_map"],
     )
     logger.info("vault_presentation user=%s disclosed=%s", user["email"], disclose)
-    return {"presentation": presentation}
+    return {"presentation": presentation, "disclosed_claims": disclose}
 
 
 @router.delete("/api/vault/data")
